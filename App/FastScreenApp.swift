@@ -9,11 +9,7 @@ struct FastScreenApp: App {
     var body: some Scene {
         WindowGroup {
             HomeView()
-                .overlay {
-                    if lock.isLocked {
-                        LockScreen()
-                    }
-                }
+                .lockScreen(for: lock)
                 .environment(store)
                 .environment(lock)
                 .onChange(of: scenePhase) { _, phase in

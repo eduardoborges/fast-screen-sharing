@@ -6,7 +6,6 @@ struct SessionView: View {
     @State private var toolbarExpanded = true
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(AppLock.self) private var lock
     @Namespace private var glassNamespace
     private let thumbnail: UIImage?
 
@@ -68,11 +67,6 @@ struct SessionView: View {
                     .glassEffect(.regular, in: .capsule)
                     .padding(.top, 12)
                     .transition(.move(edge: .top).combined(with: .opacity))
-            }
-        }
-        .overlay {
-            if lock.isLocked {
-                LockScreen()
             }
         }
         .animation(.smooth(duration: 0.3), value: controller.phase)
