@@ -11,6 +11,7 @@ struct RemoteScreen: UIViewControllerRepresentable {
     let isKeyboardVisible: Bool
     let latchedModifiers: Set<ModifierKey>
     let cursor: CursorImage?
+    let showsArrow: Bool
 
     func makeUIViewController(context: Context) -> RemoteScreenViewController {
         let screen = RemoteScreenViewController(controller: controller)
@@ -25,7 +26,8 @@ struct RemoteScreen: UIViewControllerRepresentable {
             viewOnly: viewOnly,
             keyboardVisible: isKeyboardVisible,
             latched: latchedModifiers,
-            cursor: cursor
+            cursor: cursor,
+            showsArrow: showsArrow
         )
     }
 }
@@ -49,6 +51,7 @@ final class RemoteScreenViewController: UIViewController, UIScrollViewDelegate, 
     private var inputMode = InputMode.touch
     private var viewOnly = false
     private var cursorImage: CursorImage?
+    private var showsArrow = false
     private var lastBoundsSize = CGSize.zero
 
     private var pointer = CGPoint.zero
@@ -177,7 +180,8 @@ final class RemoteScreenViewController: UIViewController, UIScrollViewDelegate, 
         viewOnly: Bool,
         keyboardVisible: Bool,
         latched: Set<ModifierKey>,
-        cursor: CursorImage?
+        cursor: CursorImage?,
+        showsArrow: Bool
     ) {
         if self.framebuffer !== framebuffer {
             self.framebuffer?.setObserver(nil)
@@ -193,9 +197,10 @@ final class RemoteScreenViewController: UIViewController, UIScrollViewDelegate, 
             self.viewOnly = viewOnly
             configureGestures()
         }
-        if cursor != cursorImage {
+        if cursor != cursorImage || showsArrow != self.showsArrow {
             cursorImage = cursor
-            renderer?.setCursor(cursor)
+            self.showsArrow = showsArrow
+            renderer?.setCursor(showsArrow ? .arrow : cursor)
             updateRenderer()
         }
         extraKeys.setLatched(latched)
@@ -276,9 +281,10 @@ final class RemoteScreenViewController: UIViewController, UIScrollViewDelegate, 
         let pointsPerPixel = screenRect.width / screenSize.width
         renderer.screenRect = screenRect
         renderer.pixelScale = pointsPerPixel * metalView.contentScaleFactor
-        if let cursor = cursorImage {
-            // Keep the pointer visible when a large screen is zoomed far out.
-            let cursorScale = max(pointsPerPixel, 0.6)
+        if let cursor = showsArrow ? CursorImage.arrow : cursorImage {
+            // The arrow keeps its size on screen. A server cursor scales with the remote screen but
+            // stays visible when a large screen is zoomed far out.
+            let cursorScale = showsArrow ? 1 / CGFloat(CursorImage.arrowScale) : max(pointsPerPixel, 0.6)
             renderer.cursorRect = CGRect(
                 x: screenRect.minX + pointer.x * pointsPerPixel - CGFloat(cursor.hotspotX) * cursorScale,
                 y: screenRect.minY + pointer.y * pointsPerPixel - CGFloat(cursor.hotspotY) * cursorScale,

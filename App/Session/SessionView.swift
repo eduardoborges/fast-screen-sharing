@@ -32,7 +32,8 @@ struct SessionView: View {
                     viewOnly: controller.viewOnly,
                     isKeyboardVisible: controller.isKeyboardVisible,
                     latchedModifiers: controller.latchedModifiers,
-                    cursor: controller.cursor
+                    cursor: controller.cursor,
+                    showsArrow: controller.showsArrow
                 )
                 .ignoresSafeArea()
                 .opacity(controller.phase == .connected ? 1 : 0.25)

@@ -29,6 +29,8 @@ final class SessionController {
     private(set) var info: ServerInfo?
     private(set) var session: RFBSession?
     private(set) var cursor: CursorImage?
+    /// Set once the server sends a cursor shape, even an empty one.
+    private(set) var serverSendsCursor = false
     /// Modifiers tapped on the extra keys bar, applied to the next key.
     var latchedModifiers: Set<ModifierKey> = []
     var inputMode: InputMode
@@ -59,6 +61,14 @@ final class SessionController {
     var flavor: ServerFlavor { info?.flavor ?? .standard }
     var isMac: Bool { flavor == .apple }
 
+    /// Trackpad mode needs a visible pointer. Servers that send cursor shapes send an empty one when they
+    /// draw the pointer themselves or hide it on purpose, so they only get the arrow if they never send one.
+    /// macOS leaves the pointer out of the screen image, so a Mac gets it whenever the shape is empty.
+    var showsArrow: Bool {
+        guard inputMode == .trackpad, !viewOnly else { return false }
+        return isMac ? cursor == nil : !serverSendsCursor
+    }
+
     // MARK: Lifecycle
 
     func connect() {
@@ -66,6 +76,7 @@ final class SessionController {
         session?.disconnect()
         phase = .connecting
         cursor = nil
+        serverSendsCursor = false
 
         let session = RFBSession(configuration: RFBConfiguration(
             endpoint: computer.endpoint,
@@ -146,7 +157,8 @@ final class SessionController {
         case .resized:
             screen?.framebufferDidResize()
         case .cursorChanged(let cursor):
-            self.cursor = cursor
+            serverSendsCursor = true
+            self.cursor = cursor?.hasVisiblePixels == true ? cursor : nil
         case .desktopNameChanged(let name):
             info?.name = name
         case .clipboard(let text):

@@ -180,6 +180,14 @@ public struct CursorImage: Sendable, Equatable {
     public var hotspotX: Int
     public var hotspotY: Int
     public var pixels: [UInt32]
+
+    public init(width: Int, height: Int, hotspotX: Int, hotspotY: Int, pixels: [UInt32]) {
+        self.width = width
+        self.height = height
+        self.hotspotX = hotspotX
+        self.hotspotY = hotspotY
+        self.pixels = pixels
+    }
 }
 
 public enum RFBSessionEvent: Sendable {
