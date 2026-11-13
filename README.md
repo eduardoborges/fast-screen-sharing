@@ -18,6 +18,7 @@
 
 - **Mac logins.** FastScreen speaks Apple Remote Desktop authentication, which is what Screen Sharing uses for a user name and password. Servers with a VNC password or no password work too; TigerVNC and x11vnc are tested.
 - **Finds computers on your network.** Macs with Screen Sharing on, and VNC servers that announce themselves over Bonjour, show up under On This Network. Each saved computer keeps a screenshot of its last session.
+- **Quick Connect.** Type an address, or pick a computer found on the network, and connect once without saving it.
 - **Touch or trackpad.** In touch mode a tap clicks where your finger lands. Trackpad mode moves the pointer like a laptop trackpad, with acceleration.
 - **Keyboard.** A bar above the iOS keyboard adds the keys it lacks: ⌃ ⌥ ⌘ ⇧, Esc, Tab, arrows, Home, End, Page Up, Page Down and F1 to F12. A modifier you tap applies to the next key. Hardware keyboards work too, and Command and Option reach the Mac as Command and Option.
 - **Shortcuts.** On a Mac, the Shortcuts menu opens Spotlight, Mission Control, the app switcher, Force Quit and Lock Screen. On other computers it has Ctrl-Alt-Delete, Alt-Tab and the Start menu.

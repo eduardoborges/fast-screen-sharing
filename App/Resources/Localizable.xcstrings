@@ -161,6 +161,16 @@
         }
       }
     },
+    "Connects once without saving the computer. To use another port, add it after a colon, as in mac.local:5901.": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conecta uma vez, sem salvar o computador. Para usar outra porta, coloque depois de dois pontos, como em mac.local:5901."
+          }
+        }
+      }
+    },
     "Connects to the computer": {
       "localizations": {
         "pt-BR": {
@@ -667,6 +677,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Qualidade"
+          }
+        }
+      }
+    },
+    "Quick Connect": {
+      "localizations": {
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexão Rápida"
           }
         }
       }

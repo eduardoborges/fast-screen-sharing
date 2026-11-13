@@ -6,6 +6,8 @@ struct HomeView: View {
     @State private var editorDraft: EditorDraft?
     @State private var activeComputer: SavedComputer?
     @State private var showingSettings = false
+    @State private var showingQuickConnect = false
+    @State private var quickConnectTarget: SavedComputer?
     @Namespace private var transition
 
     private let columns = [GridItem(.adaptive(minimum: 156), spacing: 16)]
@@ -62,6 +64,9 @@ struct HomeView: View {
                     Button("Settings", systemImage: "gearshape") { showingSettings = true }
                 }
                 ToolbarItem(placement: .topBarTrailing) {
+                    Button("Quick Connect", systemImage: "bolt") { showingQuickConnect = true }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button("Add Computer", systemImage: "plus") {
                         editorDraft = EditorDraft(computer: SavedComputer(name: "", host: ""), isNew: true)
                     }
@@ -73,6 +78,9 @@ struct HomeView: View {
             .sheet(isPresented: $showingSettings) {
                 SettingsView()
             }
+            .sheet(isPresented: $showingQuickConnect, onDismiss: startQuickConnect) {
+                QuickConnectSheet(services: browser.services) { quickConnectTarget = $0 }
+            }
             .fullScreenCover(item: $activeComputer) { computer in
                 SessionView(computer: computer, store: store)
                     .navigationTransition(.zoom(sourceID: computer.id, in: transition))
@@ -80,6 +88,11 @@ struct HomeView: View {
         }
         .onAppear { browser.start() }
         .onDisappear { browser.stop() }
+    }
+
+    private func startQuickConnect() {
+        activeComputer = quickConnectTarget
+        quickConnectTarget = nil
     }
 
     private var sortedComputers: [SavedComputer] {

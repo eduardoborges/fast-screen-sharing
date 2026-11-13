@@ -81,6 +81,7 @@ struct SessionView: View {
                 CredentialsSheet(
                     computerName: controller.computer.name,
                     request: request,
+                    canRemember: controller.isSaved,
                     isChecking: controller.isCheckingCredentials,
                     username: controller.credentialDefaults.username,
                     password: controller.credentialDefaults.password,
@@ -355,6 +356,7 @@ private struct FailureCard: View {
 private struct CredentialsSheet: View {
     let computerName: String
     let request: SessionController.CredentialRequest
+    let canRemember: Bool
     let isChecking: Bool
     @State var username: String
     @State var password: String
@@ -414,8 +416,10 @@ private struct CredentialsSheet: View {
                     }
                 }
 
-                Section {
-                    Toggle("Remember Password", isOn: $remember)
+                if canRemember {
+                    Section {
+                        Toggle("Remember Password", isOn: $remember)
+                    }
                 }
             }
             .disabled(isChecking)

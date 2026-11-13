@@ -60,6 +60,8 @@ final class SessionController {
 
     var flavor: ServerFlavor { info?.flavor ?? .standard }
     var isMac: Bool { flavor == .apple }
+    /// False for a Quick Connect session, which keeps no screenshot and no saved password.
+    var isSaved: Bool { store.computers.contains { $0.id == computer.id } }
 
     /// Trackpad mode needs a visible pointer. Servers that send cursor shapes send an empty one when they
     /// draw the pointer themselves or hide it on purpose, so they only get the arrow if they never send one.
@@ -106,7 +108,7 @@ final class SessionController {
     func submitCredentials(username: String, password: String, remember: Bool) {
         self.username = username
         self.password = password
-        rememberOnSuccess = remember
+        rememberOnSuccess = remember && isSaved
         if !remember {
             PasswordVault.setPassword(nil, for: computer.id)
         }
@@ -196,7 +198,7 @@ final class SessionController {
     }
 
     private func saveThumbnail() {
-        guard phase == .connected, let image = session?.framebuffer.makeImage(maxDimension: 900) else { return }
+        guard isSaved, phase == .connected, let image = session?.framebuffer.makeImage(maxDimension: 900) else { return }
         store.setThumbnail(image, for: computer.id)
     }
 
