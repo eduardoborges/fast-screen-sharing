@@ -115,4 +115,4 @@ On a Mac with Screen Sharing on, `swift run rfbprobe --host <name>.local --user 
 
 ## Status
 
-Tested in the iOS Simulator against TigerVNC, x11vnc and the fake Mac server, plus the Screen Sharing stand-in in the test suite. Logging in to a real Mac is still untested.
+Tested on an iPhone 15 Pro Max against Screen Sharing on a MacBook Pro with macOS 27.2, and in the iOS Simulator against TigerVNC, x11vnc and the fake Mac server. The test suite also runs the handshake against a stand-in for Screen Sharing.
