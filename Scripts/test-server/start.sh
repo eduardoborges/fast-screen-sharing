@@ -9,6 +9,8 @@ mkdir -p /root/.vnc
 echo "$PASSWORD" | vncpasswd -f > /root/.vnc/passwd
 chmod 600 /root/.vnc/passwd
 
+# A restarted container still has the old X lock in /tmp, and Xvnc won't start while it's there.
+rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
 Xvnc :1 -geometry "${GEOMETRY:-1440x900}" -depth 24 -rfbport 5901 \
   -SecurityTypes VncAuth -PasswordFile /root/.vnc/passwd -AlwaysShared &
 sleep 2
