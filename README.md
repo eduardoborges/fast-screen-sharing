@@ -69,6 +69,8 @@ XcodeGen builds `FastScreen.xcodeproj` from `project.yml`, so the project file i
 | `Scripts/test-server/` | Docker image with an XFCE desktop behind TigerVNC and x11vnc |
 | `Scripts/fake-mac-server.py` | Server that greets like macOS Screen Sharing, needs no login and prints every key and click |
 | `Scripts/make-app-icon.swift` | Draws the app icon |
+| `Scripts/site-shots/` | Screenshots and the Blender spec behind the 3D iPhones on the landing page |
+| `site/` | The landing page: static HTML, CSS and JS, with no build step |
 
 ## Tests
 

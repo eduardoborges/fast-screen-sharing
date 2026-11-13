@@ -1,0 +1,15 @@
+{
+  "w": 1800,
+  "h": 1800,
+  "blur": false,
+  "ilha": true,
+  "vermelho": 0,
+  "branco": 900,
+  "planos": [
+    { "slug": "session", "imagem": "session.webp", "frames": 1, "de": { "roll": 90, "yaw": 10, "fit": 0.94 } },
+    { "slug": "home", "imagem": "home.webp", "frames": 1, "de": { "yaw": -20, "tilt": 4, "fit": 0.94 } },
+    { "slug": "login", "imagem": "login.webp", "frames": 1, "de": { "yaw": 14, "fit": 0.94 } },
+    { "slug": "shortcuts", "imagem": "shortcuts.webp", "frames": 1, "de": { "yaw": -14, "fit": 0.94 } },
+    { "slug": "lock", "imagem": "lock.webp", "frames": 1, "de": { "yaw": -16, "tilt": 3, "fit": 0.94 } }
+  ]
+}
