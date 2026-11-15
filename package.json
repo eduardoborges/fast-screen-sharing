@@ -1,0 +1,11 @@
+{
+  "name": "fastscreen-site",
+  "private": true,
+  "devDependencies": {
+    "cf": "^1.0.0-beta.31",
+    "wrangler": "^4.161.0"
+  },
+  "scripts": {
+    "deploy": "cf deploy"
+  }
+}
