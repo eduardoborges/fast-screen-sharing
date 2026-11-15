@@ -3,7 +3,7 @@ import Security
 
 /// Passwords live in the Keychain, keyed by computer, and never sync off the device.
 enum PasswordVault {
-    private static let service = "dev.fastscreen.password"
+    private static let service = "com.fastscreen.password"
 
     static func password(for id: UUID) -> String? {
         var query = baseQuery(for: id)

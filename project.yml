@@ -1,6 +1,6 @@
 name: FastScreen
 options:
-  bundleIdPrefix: dev.fastscreen
+  bundleIdPrefix: com.fastscreen
   deploymentTarget:
     iOS: "26.0"
   developmentLanguage: en
@@ -56,7 +56,7 @@ targets:
         ITSAppUsesNonExemptEncryption: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.fastscreen.app
+        PRODUCT_BUNDLE_IDENTIFIER: com.fastscreen.app
         TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
