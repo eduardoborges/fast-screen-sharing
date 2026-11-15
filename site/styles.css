@@ -824,6 +824,15 @@ button {
   color: var(--muted);
 }
 
+.footer__support {
+  margin-top: 16px;
+}
+
+.footer a,
+.page__body a {
+  color: var(--text);
+}
+
 .footer__row {
   display: flex;
   flex-wrap: wrap;
