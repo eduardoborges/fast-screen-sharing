@@ -375,9 +375,16 @@ button {
   margin-top: 32px;
 }
 
+.hero__price {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
 .hero__proof {
   max-width: 680px;
-  margin: 16px auto 0;
+  margin: 8px auto 0;
   font-size: 14px;
   line-height: 20px;
   color: var(--muted);
