@@ -501,8 +501,10 @@ final class RemoteScreenViewController: UIViewController, UIScrollViewDelegate, 
 
     /// Without an explicit empty input view, UIKit shows the software keyboard for this
     /// responder whenever focus returns to it, for example after a toolbar menu closes.
+    /// UIKit uses this for `keyInput` too, since that subview has no input view of its own,
+    /// so it is nil while the keyboard is wanted.
     private let noKeyboard = UIView(frame: .zero)
-    override var inputView: UIView? { noKeyboard }
+    override var inputView: UIView? { keyInput.wantsKeyboard ? nil : noKeyboard }
 
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         if !handlePresses(presses, isDown: true) {
