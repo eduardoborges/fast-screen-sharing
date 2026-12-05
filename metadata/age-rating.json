@@ -25,5 +25,7 @@
   "socialMedia": false,
   "unrestrictedWebAccess": false,
   "userGeneratedContent": false,
-  "socialMediaAgeRestricted": false
+  "socialMediaAgeRestricted": false,
+  "datingAndRelationships": false,
+  "sharedLocation": false
 }
