@@ -15,3 +15,6 @@ App/Info.plist
 node_modules/
 .cloudflare/
 .wrangler/
+
+# App Store Connect CLI (asc)
+.asc/
