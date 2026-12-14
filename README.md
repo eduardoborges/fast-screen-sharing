@@ -1,7 +1,7 @@
 <div align="center">
   <img src=".github/icon.png" width="128" alt="FastScreen app icon">
   <h1>FastScreen</h1>
-  <p>A VNC client for iPhone that works with macOS Screen Sharing. Log in with a user account from the Mac, then control it with touch, a trackpad mode or the keyboard.<br>
+  <p>An open source VNC client for iPhone that works with macOS Screen Sharing. If all you need is an iPhone and a computer on the same network, it's an alternative to Screens 5. Log in with a user account from the Mac, then control it with touch, a trackpad mode or the keyboard.<br>
   Written in Swift, with its own RFB implementation and a Metal renderer.</p>
 </div>
 
@@ -13,6 +13,22 @@
 <p align="center">
   <img src=".github/session.png" width="600" alt="A Linux desktop in landscape">
 </p>
+
+## An open source alternative to Screens 5
+
+[Screens 5](https://edovia.com/en/screens/) by Edovia is a VNC client for iPhone, iPad, Mac and Apple Vision Pro, sold as a subscription or a lifetime purchase. FastScreen does a smaller job: it lets an iPhone control a Mac or a VNC server on the same network. It costs $4.99 once on the App Store, and anyone can read the code or build it for free.
+
+| | FastScreen | Screens 5 |
+|---|---|---|
+| Price | $4.99 once, or free to build | [Subscription or lifetime purchase](https://help.edovia.com/en/screens-5/faq/s5-pricing) |
+| Runs on | iPhone | iPhone, iPad, Mac and Apple Vision Pro |
+| Away from home | Through your own VPN | Screens Connect, with a free account, or Tailscale |
+| File transfer | No | Yes, with a Mac |
+| Curtain mode | No | Yes, with a Mac |
+| Copy on the Mac, paste on the iPhone | No, Screen Sharing ignores the VNC clipboard | Text, images and links |
+| SSH tunnel | No | Yes |
+
+If you need anything FastScreen marks as No, Screens 5 is the better app. FastScreen has no accounts or analytics and connects straight to your computer, and the code is here for you to check.
 
 ## What it does
 
