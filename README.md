@@ -57,7 +57,7 @@ xcodegen generate
 open FastScreen.xcodeproj
 ```
 
-XcodeGen builds `FastScreen.xcodeproj` from `project.yml`, so the project file isn't checked in. To sign with another Apple developer account, change `DEVELOPMENT_TEAM` in `project.yml`.
+XcodeGen builds `FastScreen.xcodeproj` from `project.yml`, so the project file isn't checked in. To sign with another Apple developer account, change `DEVELOPMENT_TEAM` and `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`.
 
 ## Layout
 
@@ -116,3 +116,15 @@ On a Mac with Screen Sharing on, `swift run rfbprobe --host <name>.local --user 
 ## Status
 
 Tested on an iPhone 15 Pro Max against Screen Sharing on a MacBook Pro with macOS 27.2, and in the iOS Simulator against TigerVNC, x11vnc and the fake Mac server. The test suite also runs the handshake against a stand-in for Screen Sharing.
+
+## License
+
+Copyright © 2026 Eduardo Borges
+
+FastScreen is free software under the [GNU General Public License v3.0](LICENSE). You can use, study, change and share it. If you distribute a changed version, you have to publish its source under the same license.
+
+The App Store version is built from this repository. If you publish a fork, give it its own name, icon and bundle ID.
+
+Screens is a product of Edovia, and Mac, macOS and iPhone are trademarks of Apple Inc. FastScreen isn't affiliated with either company.
+
+The landing page uses the Geist font, licensed under the [SIL Open Font License](site/fonts/OFL.txt).
