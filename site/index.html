@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FastScreen: your Mac on your iPhone</title>
-  <meta name="description" content="FastScreen is a VNC client for iPhone that logs in to macOS Screen Sharing with your Mac account. Touch and trackpad modes, Mac keys and shortcuts, Face ID lock.">
+  <meta name="description" content="FastScreen is an open source VNC client for iPhone and an alternative to Screens 5. It logs in to macOS Screen Sharing with your Mac account, for $4.99 once.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="FastScreen">
   <meta property="og:title" content="FastScreen: your Mac on your iPhone">
-  <meta property="og:description" content="FastScreen is a VNC client for iPhone that logs in to macOS Screen Sharing with your Mac account. Touch and trackpad modes, Mac keys and shortcuts, Face ID lock.">
+  <meta property="og:description" content="FastScreen is an open source VNC client for iPhone and an alternative to Screens 5. It logs in to macOS Screen Sharing with your Mac account, for $4.99 once.">
   <meta property="og:image" content="img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -31,6 +31,7 @@
       <nav class="nav__links" aria-label="Sections">
         <a href="#features">Features</a>
         <a href="#how">How it works</a>
+        <a href="#compare">Compare</a>
         <a href="#specs">Specs</a>
         <a href="#faq">FAQ</a>
       </nav>
@@ -46,6 +47,7 @@
     <ul>
       <li><a href="#features"><span>Features</span></a></li>
       <li><a href="#how"><span>How it works</span></a></li>
+      <li><a href="#compare"><span>Compare</span></a></li>
       <li><a href="#specs"><span>Specs</span></a></li>
       <li><a href="#faq"><span>FAQ</span></a></li>
     </ul>
@@ -221,6 +223,43 @@
       </ol>
     </section>
 
+    <section class="section wrap" id="compare">
+      <h2 class="heading heading--tight reveal">An open source alternative to Screens&nbsp;5.</h2>
+      <p class="compare__intro reveal">Screens 5 by Edovia runs on iPhone, iPad, Mac and Apple Vision Pro, and you pay for it with a subscription or a lifetime purchase. FastScreen does a smaller job: it controls a computer on your network from your iPhone, for $4.99 once, and anyone can read its code.</p>
+      <table class="compare reveal">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">FastScreen</th>
+            <th scope="col">Screens 5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Price</th>
+            <td data-label="FastScreen">$4.99, paid once</td>
+            <td data-label="Screens 5"><a href="https://help.edovia.com/en/screens-5/faq/s5-pricing">Subscription or lifetime purchase</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Runs on</th>
+            <td data-label="FastScreen">iPhone</td>
+            <td data-label="Screens 5">iPhone, iPad, Mac and Apple Vision Pro</td>
+          </tr>
+          <tr>
+            <th scope="row">Away from home</th>
+            <td data-label="FastScreen">Through your own VPN</td>
+            <td data-label="Screens 5">Screens Connect or Tailscale</td>
+          </tr>
+          <tr>
+            <th scope="row">Account</th>
+            <td data-label="FastScreen">None</td>
+            <td data-label="Screens 5">A free one, for Screens Connect</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="compare__note reveal">Screens 5 also transfers files, hides the Mac's screen with curtain mode, shares the Mac's clipboard and connects over SSH. If you need any of that, it's the better app. FastScreen's code is on <a href="https://github.com/eduardoborges/fast-screen-sharing">GitHub</a> under the GPLv3.</p>
+    </section>
+
     <section class="section wrap" id="specs">
       <h2 class="heading reveal">Tech specs</h2>
       <dl class="specs reveal">
@@ -281,6 +320,10 @@
           <div class="faq__panel" id="faq-12"><div><p>Yes. The code is on <a href="https://github.com/eduardoborges/fast-screen-sharing">GitHub</a> under the GPLv3, and anyone can build the app from it for free. The App Store version costs $4.99, so you don't have to build it.</p></div></div>
         </div>
         <div class="faq__item">
+          <h3 class="faq__question"><button type="button" aria-expanded="true" aria-controls="faq-13">How is FastScreen different from Screens 5?<svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"></use></svg></button></h3>
+          <div class="faq__panel" id="faq-13"><div><p>Screens 5 runs on iPhone, iPad, Mac and Apple Vision Pro, reaches computers outside your network through Screens Connect, and you pay for it with a subscription or a lifetime purchase. FastScreen runs only on iPhone, needs your own VPN to leave your network, costs $4.99 once, and its code is open source.</p></div></div>
+        </div>
+        <div class="faq__item">
           <h3 class="faq__question"><button type="button" aria-expanded="true" aria-controls="faq-11">How much will it cost?<svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"></use></svg></button></h3>
           <div class="faq__panel" id="faq-11"><div><p>$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store. You can also build it yourself from the source code for free.</p></div></div>
         </div>
@@ -302,7 +345,7 @@
   </main>
 
   <footer class="footer wrap">
-    <p>FastScreen is an independent app and is not affiliated with Apple Inc. Mac, macOS, iPhone, Face ID and App Store are trademarks of Apple Inc.</p>
+    <p>FastScreen is an independent app and is not affiliated with Apple Inc. or Edovia. Mac, macOS, iPhone, Face ID and App Store are trademarks of Apple Inc., and Screens is a product of Edovia.</p>
     <p class="footer__support">For help, write to <a href="mailto:fastscreen@eduardoborges.dev">fastscreen@eduardoborges.dev</a>.</p>
     <div class="footer__row">
       <p>© 2026 FastScreen</p>
@@ -328,6 +371,7 @@
       {"@type": "Question", "name": "Can I use a hardware keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Command and Option reach the Mac as Command and Option. iOS keeps Command Space for itself, so open Spotlight on the Mac from the Shortcuts menu."}},
       {"@type": "Question", "name": "Does FastScreen collect any data?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts and no analytics, and the app only talks to the computers you add."}},
       {"@type": "Question", "name": "Is FastScreen open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The code is on GitHub under the GPLv3, and anyone can build the app from it for free. The App Store version costs $4.99, so you don't have to build it."}},
+      {"@type": "Question", "name": "How is FastScreen different from Screens 5?", "acceptedAnswer": {"@type": "Answer", "text": "Screens 5 runs on iPhone, iPad, Mac and Apple Vision Pro, reaches computers outside your network through Screens Connect, and you pay for it with a subscription or a lifetime purchase. FastScreen runs only on iPhone, needs your own VPN to leave your network, costs $4.99 once, and its code is open source."}},
       {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store. You can also build it yourself from the source code for free."}},
       {"@type": "Question", "name": "When will it be on the App Store?", "acceptedAnswer": {"@type": "Answer", "text": "It isn't there yet, and there's no date."}}
     ]
