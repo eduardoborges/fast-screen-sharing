@@ -117,6 +117,10 @@ On a Mac with Screen Sharing on, `swift run rfbprobe --host <name>.local --user 
 
 Tested on an iPhone 15 Pro Max against Screen Sharing on a MacBook Pro with macOS 27.2, and in the iOS Simulator against TigerVNC, x11vnc and the fake Mac server. The test suite also runs the handshake against a stand-in for Screen Sharing.
 
+## Contributing
+
+Bug reports and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it explains how your code ends up in the App Store version.
+
 ## License
 
 Copyright © 2026 Eduardo Borges
