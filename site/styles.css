@@ -841,6 +841,11 @@ button {
   margin-top: 24px;
 }
 
+.footer__links {
+  display: flex;
+  gap: 16px;
+}
+
 .footer a {
   text-decoration: none;
   transition: color 700ms var(--ease);

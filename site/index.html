@@ -61,7 +61,7 @@
         Coming soon to the App Store
       </p>
       <p class="hero__price reveal" style="--delay: 280ms">One purchase of $4.99, with no subscription.</p>
-      <p class="hero__proof reveal" style="--delay: 320ms">FastScreen connects straight to your computer. You don't need an account, and no server sits in between.</p>
+      <p class="hero__proof reveal" style="--delay: 320ms">FastScreen is <a href="https://github.com/eduardoborges/fast-screen-sharing">open source</a> and connects straight to your computer. You don't need an account, and no server sits in between.</p>
 
       <div class="stage reveal" style="--delay: 400ms">
         <div class="stage__land">
@@ -225,6 +225,7 @@
       <h2 class="heading reveal">Tech specs</h2>
       <dl class="specs reveal">
         <div><dt>Price</dt><dd>$4.99, paid once</dd></div>
+        <div><dt>Source code</dt><dd><a href="https://github.com/eduardoborges/fast-screen-sharing">Open source under the GPLv3, on GitHub</a></dd></div>
         <div><dt>Requires</dt><dd>iPhone with iOS 26 or later</dd></div>
         <div><dt>Works with</dt><dd>macOS Screen Sharing, TigerVNC, x11vnc</dd></div>
         <div><dt>Sign in</dt><dd>Mac user account, VNC password, or no password</dd></div>
@@ -276,8 +277,12 @@
           <div class="faq__panel" id="faq-9"><div><p>No. There are no accounts and no analytics, and the app only talks to the computers you add.</p></div></div>
         </div>
         <div class="faq__item">
+          <h3 class="faq__question"><button type="button" aria-expanded="true" aria-controls="faq-12">Is FastScreen open source?<svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"></use></svg></button></h3>
+          <div class="faq__panel" id="faq-12"><div><p>Yes. The code is on <a href="https://github.com/eduardoborges/fast-screen-sharing">GitHub</a> under the GPLv3, and anyone can build the app from it for free. The App Store version costs $4.99, so you don't have to build it.</p></div></div>
+        </div>
+        <div class="faq__item">
           <h3 class="faq__question"><button type="button" aria-expanded="true" aria-controls="faq-11">How much will it cost?<svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"></use></svg></button></h3>
-          <div class="faq__panel" id="faq-11"><div><p>$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store.</p></div></div>
+          <div class="faq__panel" id="faq-11"><div><p>$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store. You can also build it yourself from the source code for free.</p></div></div>
         </div>
         <div class="faq__item">
           <h3 class="faq__question"><button type="button" aria-expanded="true" aria-controls="faq-10">When will it be on the App Store?<svg class="icon" aria-hidden="true"><use href="img/icons.svg#plus"></use></svg></button></h3>
@@ -301,7 +306,10 @@
     <p class="footer__support">For help, write to <a href="mailto:fastscreen@eduardoborges.dev">fastscreen@eduardoborges.dev</a>.</p>
     <div class="footer__row">
       <p>© 2026 FastScreen</p>
-      <a href="privacy.html">Privacy</a>
+      <div class="footer__links">
+        <a href="https://github.com/eduardoborges/fast-screen-sharing">Source code</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
     </div>
   </footer>
 
@@ -319,7 +327,8 @@
       {"@type": "Question", "name": "Is there an iPad version?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. FastScreen is built for iPhone."}},
       {"@type": "Question", "name": "Can I use a hardware keyboard?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Command and Option reach the Mac as Command and Option. iOS keeps Command Space for itself, so open Spotlight on the Mac from the Shortcuts menu."}},
       {"@type": "Question", "name": "Does FastScreen collect any data?", "acceptedAnswer": {"@type": "Answer", "text": "No. There are no accounts and no analytics, and the app only talks to the computers you add."}},
-      {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store."}},
+      {"@type": "Question", "name": "Is FastScreen open source?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The code is on GitHub under the GPLv3, and anyone can build the app from it for free. The App Store version costs $4.99, so you don't have to build it."}},
+      {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "$4.99 in the United States, paid once. There's no subscription and nothing else to buy in the app. Prices in other countries follow the App Store. You can also build it yourself from the source code for free."}},
       {"@type": "Question", "name": "When will it be on the App Store?", "acceptedAnswer": {"@type": "Answer", "text": "It isn't there yet, and there's no date."}}
     ]
   }
